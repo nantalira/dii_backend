@@ -8,6 +8,14 @@ Panduan lengkap untuk setup sistem backend DII (Employee Access Management Syste
 -   PostgreSQL (v12 or higher)
 -   npm atau yarn
 
+## ER Diagram
+
+https://dbdiagram.io/d/DII-685ff456f413ba35084eca17
+
+## Mockup Design
+
+https://www.figma.com/design/b2xPFBS8l94dFAJHqkTRjT/DII-Mockup?node-id=0-1&t=GMhRBhtRqet6NZoB-1
+
 ## 1. Installation
 
 Clone repository dan install dependencies:
