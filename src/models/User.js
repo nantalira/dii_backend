@@ -29,11 +29,10 @@ class User {
         const query = `
       UPDATE users 
       SET name = $2, username = $3, updated_at = NOW() 
-      WHERE id = $1 
-      RETURNING id, name, username, is_admin, updated_at
+      WHERE id = $1
     `;
         const result = await pool.query(query, [id, name, username]);
-        return result.rows[0];
+        return result.rowCount > 0;
     }
 
     static async updateWithPassword(id, userData) {
@@ -41,11 +40,10 @@ class User {
         const query = `
       UPDATE users 
       SET name = $2, username = $3, password_hash = $4, updated_at = NOW() 
-      WHERE id = $1 
-      RETURNING id, name, username, is_admin, updated_at
+      WHERE id = $1
     `;
         const result = await pool.query(query, [id, name, username, password_hash]);
-        return result.rows[0];
+        return result.rowCount > 0;
     }
 
     static async delete(id) {

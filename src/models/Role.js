@@ -29,11 +29,10 @@ class Role {
         const query = `
       UPDATE roles 
       SET name = $2, description = $3 
-      WHERE id = $1 
-      RETURNING *
+      WHERE id = $1
     `;
         const result = await pool.query(query, [id, name, description]);
-        return result.rows[0];
+        return result.rowCount > 0;
     }
 
     static async delete(id) {

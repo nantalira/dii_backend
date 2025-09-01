@@ -23,11 +23,10 @@ class Menu {
         const query = `
       UPDATE menus 
       SET name = $2, url = $3, icon = $4, parent_id = $5 
-      WHERE id = $1 
-      RETURNING *
+      WHERE id = $1
     `;
         const result = await pool.query(query, [id, name, url, icon, parent_id]);
-        return result.rows[0];
+        return result.rowCount > 0;
     }
 
     static async delete(id) {
